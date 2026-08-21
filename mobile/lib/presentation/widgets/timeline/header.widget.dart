@@ -12,6 +12,7 @@ import 'package:immich_mobile/providers/haptic_feedback.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/readonly_mode.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
 import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
+import 'package:immich_mobile/utils/locale_helpers.dart';
 
 class TimelineHeader extends HookWidget {
   final Bucket bucket;
@@ -29,13 +30,13 @@ class TimelineHeader extends HookWidget {
 
   String _formatMonth(BuildContext context, DateTime date) {
     final formatter = date.year == DateTime.now().year
-        ? DateFormat.MMMM(context.locale.toLanguageTag())
-        : DateFormat.yMMMM(context.locale.toLanguageTag());
+        ? DateFormat.MMMM(intlSupportedLocaleTag(context.locale))
+        : DateFormat.yMMMM(intlSupportedLocaleTag(context.locale));
     return formatter.format(date);
   }
 
   String _formatDay(BuildContext context, DateTime date) {
-    final formatter = DateFormat.yMMMEd(context.locale.toLanguageTag());
+    final formatter = DateFormat.yMMMEd(intlSupportedLocaleTag(context.locale));
     return formatter.format(date);
   }
 

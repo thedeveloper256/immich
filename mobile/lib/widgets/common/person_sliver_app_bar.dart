@@ -17,6 +17,7 @@ import 'package:immich_mobile/presentation/widgets/images/remote_image_provider.
 import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
 import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
 import 'package:immich_mobile/utils/image_url_builder.dart';
+import 'package:immich_mobile/utils/locale_helpers.dart';
 import 'package:immich_mobile/utils/people.utils.dart';
 
 class PersonSliverAppBar extends ConsumerStatefulWidget {
@@ -284,7 +285,7 @@ class _ExpandedBackgroundState extends ConsumerState<_ExpandedBackground> with S
 
                             if (widget.person.birthDate != null)
                               Text(
-                                "${DateFormat.yMMMd(context.locale.toString()).format(widget.person.birthDate!)} (${formatAge(widget.person.birthDate!, DateTime.now())})",
+                                "${DateFormat.yMMMd(intlSupportedLocaleTag(context.locale)).format(widget.person.birthDate!)} (${formatAge(widget.person.birthDate!, DateTime.now())})",
                                 style: context.textTheme.labelLarge?.copyWith(
                                   color: Colors.white,
                                   height: 1.2,

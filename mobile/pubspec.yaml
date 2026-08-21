@@ -28,6 +28,8 @@ dependencies:
     sdk: flutter
   flutter_displaymode: ^0.7.0
   flutter_hooks: ^0.21.3+1
+  flutter_localizations:
+    sdk: flutter
   flutter_local_notifications: ^17.2.4
   flutter_secure_storage: ^9.2.4
   flutter_svg: ^2.2.4

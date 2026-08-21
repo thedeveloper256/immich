@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:immich_mobile/extensions/datetime_extensions.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -41,6 +42,12 @@ void main() {
       final endDate = DateTime(2022, 4, 9); // Apr 9, 2022
       final result = DateRangeFormatting.formatDateRange(startDate, endDate, null);
       expect(result, 'Apr 17, 2021 - Apr 9, 2022');
+    });
+
+    test('formats dates without throwing for an unsupported locale', () {
+      final date = DateTime(2023, 8, 28);
+      final result = DateRangeFormatting.formatDateRange(date, date, const Locale('mi'));
+      expect(result, 'Aug 28, 2023');
     });
   });
 }

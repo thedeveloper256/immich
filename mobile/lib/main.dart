@@ -39,6 +39,7 @@ import 'package:immich_mobile/utils/bootstrap.dart';
 import 'package:immich_mobile/utils/cache/widgets_binding.dart';
 import 'package:immich_mobile/utils/debug_print.dart';
 import 'package:immich_mobile/utils/licenses.dart';
+import 'package:immich_mobile/utils/locale_helpers.dart';
 import 'package:immich_mobile/utils/migration.dart';
 import 'package:immich_mobile/wm_executor.dart';
 import 'package:immich_ui/immich_ui.dart';
@@ -211,7 +212,7 @@ class ImmichAppState extends ConsumerState<ImmichApp> with WidgetsBindingObserve
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    Intl.defaultLocale = context.locale.toLanguageTag();
+    Intl.defaultLocale = intlSupportedLocaleTag(context.locale);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       configureFileDownloaderNotifications();
     });
@@ -267,7 +268,7 @@ class ImmichAppState extends ConsumerState<ImmichApp> with WidgetsBindingObserve
         scaffoldMessengerKey: scaffoldMessengerKey,
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,
-        locale: context.locale,
+        locale: flutterSupportedLocale(context.locale),
         themeMode: ref.watch(appConfigProvider.select((config) => config.theme.mode)),
         darkTheme: getThemeData(colorScheme: immichTheme.dark, locale: context.locale),
         theme: getThemeData(colorScheme: immichTheme.light, locale: context.locale),

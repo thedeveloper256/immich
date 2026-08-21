@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:immich_mobile/utils/locale_helpers.dart';
 
 extension TimeAgoExtension on DateTime {
   /// Displays the time difference of this [DateTime] object to the current time as a [String]
@@ -50,7 +51,7 @@ extension DateRangeFormatting on DateTime {
   static String formatDateRange(DateTime startDate, DateTime endDate, Locale? locale) {
     final now = DateTime.now();
     final currentYear = now.year;
-    final localeString = locale?.toString() ?? 'en_US';
+    final localeString = locale == null ? 'en_US' : intlSupportedLocaleTag(locale);
 
     // Check if it's a single date (same day)
     if (startDate.year == endDate.year && startDate.month == endDate.month && startDate.day == endDate.day) {
